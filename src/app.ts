@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import { authRouter } from "./modules/auth/auth.route";
+import errorHandler from "./utils/error-handler";
 
 export const app: Application = express();
 
@@ -43,3 +44,5 @@ app.use((req: Request, res: Response) => {
     route: req.originalUrl,
   });
 });
+
+app.use(errorHandler);
