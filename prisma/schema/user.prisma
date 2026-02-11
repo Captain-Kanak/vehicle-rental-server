@@ -1,0 +1,27 @@
+enum UserRole {
+    ADMIN
+    OWNER
+    CUSTOMER
+}
+
+model User {
+    id          String   @id @default(uuid())
+    name        String
+    email       String   @unique
+    password    String
+    role        UserRole
+    image       String?
+    dateOfBirth DateTime
+    phone       String
+    address     String
+
+    vecicles Vecicle[]
+    bookings Booking[]
+    reviews  Review[]
+
+    createdAt         DateTime           @default(now())
+    updatedAt         DateTime           @updatedAt
+    favouriteVehicles FavouriteVehicle[]
+
+    @@map("users")
+}

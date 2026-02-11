@@ -1,0 +1,14 @@
+model FavouriteVehicle {
+    id String @id @default(uuid())
+
+    userId    String
+    vehicleId String
+
+    user    User    @relation(fields: [userId], references: [id])
+    vehicle Vecicle @relation(fields: [vehicleId], references: [id])
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("favourite_vehicles")
+}

@@ -3,10 +3,19 @@ import express, {
   type Request,
   type Response,
 } from "express";
+import cors from "cors";
+import { authRouter } from "./modules/auth/auth.route";
 
 export const app: Application = express();
 
 app.use(express.json());
+
+app.use(
+  cors({
+    origin: ["http://localhost:3000"],
+    credentials: true,
+  }),
+);
 
 app.get("/", (req: Request, res: Response) => {
   return res.status(200).json({
@@ -21,6 +30,11 @@ app.get("/api/v1", (req: Request, res: Response) => {
     message: "Vehicle Rental API v1 is Running!",
   });
 });
+
+// ==============================
+app.use("/api/v1/auth", authRouter);
+
+// ==============================
 
 app.use((req: Request, res: Response) => {
   return res.status(404).json({
