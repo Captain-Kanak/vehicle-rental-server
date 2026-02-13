@@ -15,13 +15,13 @@ model User {
     phone       String
     address     String
 
-    vecicles Vecicle[]
-    bookings Booking[]
-    reviews  Review[]
-
-    createdAt         DateTime           @default(now())
-    updatedAt         DateTime           @updatedAt
+    vecicles          Vecicle[]
+    bookings          Booking[]
+    reviews           Review[]
     favouriteVehicles FavouriteVehicle[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 
     @@map("users")
 }

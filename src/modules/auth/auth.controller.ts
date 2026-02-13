@@ -28,6 +28,26 @@ const register = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
+const login = async (req: Request, res: Response, next: NextFunction) => {
+  const { email, password } = req.body;
+  try {
+    if (!email || !password) {
+      throw new AppError("Email and password are required", 400);
+    }
+
+    const result = await authService.login({ email, password });
+
+    res.status(200).json(result);
+  } catch (error) {
+    console.log("Error in authController.login:", error);
+
+    if (error instanceof AppError) return next(error);
+
+    next(error);
+  }
+};
+
 export const authController = {
   register,
+  login,
 };

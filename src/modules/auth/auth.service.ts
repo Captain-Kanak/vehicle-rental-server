@@ -9,14 +9,10 @@ interface RegisterUserInput {
   password: string;
   image?: string;
   role?: UserRole;
-  dateOfBirth?: string;
-  phone?: string;
-  address?: string;
 }
 
 const register = async (payload: RegisterUserInput) => {
-  const { name, email, password, image, role, dateOfBirth, phone, address } =
-    payload;
+  const { name, email, password, image, role } = payload;
   try {
     const isUserExist = await prisma.user.findUnique({
       where: { email },
@@ -36,9 +32,6 @@ const register = async (payload: RegisterUserInput) => {
 
     if (image) userData.image = image;
     if (role) userData.role = role;
-    if (dateOfBirth) userData.dateOfBirth = dateOfBirth;
-    if (phone) userData.phone = phone;
-    if (address) userData.address = address;
 
     const user = await prisma.user.create({
       data: userData,
@@ -51,6 +44,8 @@ const register = async (payload: RegisterUserInput) => {
         dateOfBirth: true,
         phone: true,
         address: true,
+        createdAt: true,
+        updatedAt: true,
       },
     });
 
@@ -68,6 +63,54 @@ const register = async (payload: RegisterUserInput) => {
   }
 };
 
+const login = async ({
+  email,
+  password,
+}: {
+  email: string;
+  password: string;
+}) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user) {
+      throw new AppError("User not found", 404);
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      throw new AppError("Invalid credentials", 401);
+    }
+
+    return {
+      success: true,
+      message: "User logged in successfully",
+      data: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        image: user.image,
+        dateOfBirth: user.dateOfBirth,
+        phone: user.phone,
+        address: user.address,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      },
+    };
+  } catch (error) {
+    console.log("Error in authService.login:", error);
+
+    if (error instanceof AppError) throw error;
+
+    throw new AppError("Failed to login user", 500);
+  }
+};
+
 export const authService = {
   register,
+  login,
 };
