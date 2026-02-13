@@ -50,6 +50,21 @@ const addVehicle = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
+const getVehicles = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const result = await vehicleService.getVehicles();
+
+    return res.status(200).json(result);
+  } catch (error) {
+    console.log("Error in vehicleController.getVehicles:", error);
+
+    if (error instanceof AppError) throw error;
+
+    next(error);
+  }
+};
+
 export const vehicleController = {
   addVehicle,
+  getVehicles,
 };

@@ -25,6 +25,25 @@ const addVehicle = async (payload: Vecicle, ownerId: string) => {
   }
 };
 
+const getVehicles = async () => {
+  try {
+    const result = await prisma.vecicle.findMany();
+
+    return {
+      success: true,
+      message: "Vehicles fetched successfully",
+      data: result,
+    };
+  } catch (error) {
+    console.log("Error in vehicleService.getVehicles:", error);
+
+    if (error instanceof AppError) throw error;
+
+    throw new AppError("Failed to get vehicles", 500);
+  }
+};
+
 export const vehicleService = {
   addVehicle,
+  getVehicles,
 };

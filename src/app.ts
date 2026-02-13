@@ -6,6 +6,7 @@ import express, {
 import cors from "cors";
 import { authRouter } from "./modules/auth/auth.route";
 import errorHandler from "./utils/error-handler";
+import { vehicleRouter } from "./modules/vehicle/vehicle.route";
 
 export const app: Application = express();
 
@@ -35,6 +36,8 @@ app.get("/api/v1", (req: Request, res: Response) => {
 // ==============================
 
 app.use("/api/v1/auth", authRouter);
+
+app.use("/api/v1/vehicles", vehicleRouter);
 
 // ==============================
 
