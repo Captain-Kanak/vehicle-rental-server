@@ -33,6 +33,7 @@ app.get("/api/v1", (req: Request, res: Response) => {
 });
 
 // ==============================
+
 app.use("/api/v1/auth", authRouter);
 
 // ==============================
