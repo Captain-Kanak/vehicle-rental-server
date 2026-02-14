@@ -7,11 +7,12 @@ import cors from "cors";
 import { authRouter } from "./modules/auth/auth.route";
 import errorHandler from "./utils/error-handler";
 import { vehicleRouter } from "./modules/vehicle/vehicle.route";
+import cookieParser from "cookie-parser";
 
 export const app: Application = express();
 
+app.use(cookieParser());
 app.use(express.json());
-
 app.use(
   cors({
     origin: ["http://localhost:3000"],
